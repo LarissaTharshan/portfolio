@@ -390,6 +390,11 @@ section + section {
     align-items: center;
 }
 
+/* Der Mond zeigt den Zustand bereits: kein zusätzliches Häkchen */
+.theme-toggle[aria-pressed="true"]::before {
+    content: none;
+}
+
 .theme-toggle svg {
     width: 1.1em;
     height: 1.1em;
