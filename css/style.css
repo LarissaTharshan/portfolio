@@ -1,13 +1,18 @@
 :root {
-    color-scheme: light;
+    /*
+     * "light dark": Ohne eigene Wahl folgt die Seite der Systemeinstellung.
+     * Jede Farbe steht nur einmal, als light-dark(hell, dunkel).
+     * Der Browser wählt den Wert passend zum aktuellen color-scheme.
+     */
+    color-scheme: light dark;
 
-    /* Farben (hell) */
-    --color-bg: #fdfcfa;
-    --color-surface: #f4f2ee;
-    --color-text: #1f2328;
-    --color-text-muted: #5b6470;
-    --color-accent: #0b5cad;
-    --color-border: #d9dde3;
+    /* Farben: light-dark(hell, dunkel) */
+    --color-bg: light-dark(#fdfcfa, #16191f);
+    --color-surface: light-dark(#f4f2ee, #1f242c);
+    --color-text: light-dark(#1f2328, #e6e8eb);
+    --color-text-muted: light-dark(#5b6470, #a3acb8);
+    --color-accent: light-dark(#0b5cad, #6cb0ff);
+    --color-border: light-dark(#d9dde3, #353c46);
 
     /* Abstände */
     --space-1: 0.25rem;
@@ -39,34 +44,15 @@
 }
 
 /*
- * Dunkles Farbschema, Fall 1: Das System bevorzugt Dunkel,
- * und es wurde nicht ausdrücklich "hell" gewählt.
- * Die Werte müssen identisch zum Block darunter sein.
+ * Aktive Wahl über den Theme-Button (data-theme auf <html>).
+ * Hier wird nur das Farbschema festgelegt, die Farben passen sich selbst an.
  */
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        color-scheme: dark;
-        --color-bg: #16191f;
-        --color-surface: #1f242c;
-        --color-text: #e6e8eb;
-        --color-text-muted: #a3acb8;
-        --color-accent: #6cb0ff;
-        --color-border: #353c46;
-    }
+:root[data-theme="light"] {
+    color-scheme: light;
 }
 
-/*
- * Dunkles Farbschema, Fall 2: ausdrücklich gewählt (data-theme="dark").
- * Gilt unabhängig von der Systemeinstellung.
- */
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --color-bg: #16191f;
-    --color-surface: #1f242c;
-    --color-text: #e6e8eb;
-    --color-text-muted: #a3acb8;
-    --color-accent: #6cb0ff;
-    --color-border: #353c46;
 }
 
 /* Grundregeln */
