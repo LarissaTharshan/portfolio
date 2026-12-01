@@ -93,8 +93,21 @@ function showProjects() {
 }
 
 /**
+ * Zeigt die Anzahl der gefundenen Projekte in der aria-live-Region an,
+ * damit Screenreader die Änderung ansagen.
+ *
+ * @param {number} count - Anzahl der angezeigten Projekte.
+ * @returns {void}
+ */
+function announceResults(count) {
+    if (statusElement) {
+        statusElement.textContent = formatResultCount(t, language, count);
+    }
+}
+
+/**
  * Wendet eine Sprache auf die ganze Seite an.
- * Der aktive Filter bleibt dabei erhalten.
+ * Der aktive Filter bleibt dabei erhalten, eine sichtbare Ansage wird mitübersetzt.
  *
  * @param {string} newLanguage - Die neue Sprache, z. B. "en".
  * @returns {void}
@@ -108,7 +121,12 @@ function applyLanguage(newLanguage) {
     applyStaticTranslations(document.body, t);
 
     if (projectContainer) {
-        showProjects();
+        const count = showProjects();
+
+        // Eine bereits sichtbare Ansage in die neue Sprache übersetzen.
+        if (statusElement && statusElement.textContent !== '') {
+            announceResults(count);
+        }
     }
 
     if (projectContainer && filterContainer) {
@@ -125,19 +143,6 @@ function applyLanguage(newLanguage) {
 }
 
 /* ---------- Einrichtung ---------- */
-
-/**
- * Zeigt die Anzahl der gefundenen Projekte in der aria-live-Region an,
- * damit Screenreader die Änderung ansagen.
- *
- * @param {number} count - Anzahl der angezeigten Projekte.
- * @returns {void}
- */
-function announceResults(count) {
-    if (statusElement) {
-        statusElement.textContent = formatResultCount(t, language, count);
-    }
-}
 
 /**
  * Richtet den Technologie-Filter ein: Ein Klick auf einen Filter-Button
