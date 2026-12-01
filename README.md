@@ -2,6 +2,9 @@
 
 Persönliche Portfolio-Seite, gebaut mit reinem HTML, CSS und JavaScript ohne externe Abhängigkeiten.
 
+**Online:** https://larissatharshan.github.io/portfolio/
+**Tests online:** https://larissatharshan.github.io/portfolio/tests/test.html
+
 ## Zweck
 
 Die Seite stellt mich, meinen Werdegang, meine Projekte und meine Skills vor.
@@ -37,8 +40,9 @@ portfolio/
 ├── tests/test.css            Styles der Testseite
 ├── tests/index.js            Lädt alle Tests und startet den Runner
 ├── tests/runner.js           Eigener Test-Runner
-├── tests/*.test.js           Tests
-└── assets/                   Bilder und Icons
+├── tests/data.test.js        Prüft die echten Daten (Wörterbuch, ids, Jahre)
+├── tests/*.test.js           Weitere Tests
+└── assets/favicon.svg        Icon im Browser-Tab
 ```
 
 ## Lokal starten
@@ -73,6 +77,13 @@ Darunter steht jeder Test mit ✔ (bestanden) oder ✘ (fehlgeschlagen) samt Feh
    importieren.
 2. Den Test mit `test('Beschreibung', () => { … });` schreiben.
 3. Neue Testdateien in `tests/index.js` importieren.
+
+### Tests für die echten Daten
+
+Alle Tests verwenden eigene, kleine Testdaten. Einzige Ausnahme ist `tests/data.test.js`:
+Er prüft bewusst die echten Daten, weil diese beim Bearbeiten leicht kaputtgehen. Er findet unter anderem
+vergessene Übersetzungen (Deutsch und Englisch müssen dieselben Schlüssel haben), doppelte ids und
+ungültige Jahreszahlen. Die Fehlermeldung nennt direkt den betroffenen Schlüssel oder die id.
 
 ## Übersetzungen
 
@@ -113,8 +124,18 @@ oder ein Objekt wie `{de: '…', en: '…'}`.
 - Ein kleines Script im `<head>` setzt die gespeicherte Wahl, bevor die Seite gezeichnet wird.
   So blitzt die Seite beim Laden nicht kurz im falschen Farbschema auf.
 
-Die dunklen Farbwerte stehen in `css/style.css` an zwei Stellen (Systemeinstellung und aktive Wahl)
-und müssen dort gleich bleiben.
+Jede Farbe steht in `css/style.css` nur einmal, als `light-dark(hell, dunkel)`.
+Der Browser wählt den Wert anhand von `color-scheme`:
+
+- `:root` hat `color-scheme: light dark`, folgt also der Systemeinstellung.
+- `data-theme="light"` bzw. `"dark"` setzt nur noch `color-scheme: light` bzw. `dark`.
+
+**Entscheidung `light-dark()` statt Media Query:** In der ersten Version standen die dunklen Werte doppelt im CSS,
+einmal in `@media (prefers-color-scheme: dark)` und einmal für `data-theme="dark"`. Ich habe beide Varianten
+in einem eigenen Branch verglichen. `light-dark()` gewinnt, weil jede Farbe nur noch an einer Stelle steht
+und hell und dunkel direkt nebeneinander sichtbar sind. Nachteil: Die Funktion braucht Chrome/Edge 123,
+Firefox 120 oder Safari 17.5 (alle seit Mitte 2024). In älteren Browsern fehlen die Farben. Für eine
+Portfolio-Seite im Jahr 2026 halte ich das für vertretbar.
 
 Ist `localStorage` blockiert, funktionieren Sprache und Theme trotzdem, die Wahl wird nur nicht gemerkt.
 
@@ -127,3 +148,5 @@ Ist `localStorage` blockiert, funktionieren Sprache und Theme trotzdem, die Wahl
 - Änderungen der Projektliste werden über eine `aria-live`-Region angesagt
 - `<html lang>` wechselt mit der Sprache
 - Alle Textfarben erreichen in beiden Farbschemata mindestens 4.5:1 Kontrast
+- Sichtbarer Text ist Teil des Namens für Screenreader und Sprachsteuerung (DE → "DE – Deutsch")
+- Lighthouse: Accessibility 100 im hellen und im dunklen Farbschema
