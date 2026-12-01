@@ -124,9 +124,32 @@ function applyLanguage(newLanguage) {
     }
 }
 
-/* ---------- Ereignisse ---------- */
+/* ---------- Einrichtung ---------- */
 
-if (projectContainer && filterContainer) {
+/**
+ * Zeigt die Anzahl der gefundenen Projekte in der aria-live-Region an,
+ * damit Screenreader die Änderung ansagen.
+ *
+ * @param {number} count - Anzahl der angezeigten Projekte.
+ * @returns {void}
+ */
+function announceResults(count) {
+    if (statusElement) {
+        statusElement.textContent = formatResultCount(t, language, count);
+    }
+}
+
+/**
+ * Richtet den Technologie-Filter ein: Ein Klick auf einen Filter-Button
+ * setzt den aktiven Tag, zeigt die passenden Projekte und sagt die Anzahl an.
+ *
+ * @returns {void}
+ */
+function setupFilter() {
+    if (!projectContainer || !filterContainer) {
+        return;
+    }
+
     filterContainer.addEventListener('click', (event) => {
         const button = event.target.closest('[data-tag]');
 
@@ -137,14 +160,21 @@ if (projectContainer && filterContainer) {
         activeTag = tagFromButton(button);
         const count = showProjects();
         updatePressedState(filterContainer, activeTag);
-
-        if (statusElement) {
-            statusElement.textContent = formatResultCount(t, language, count);
-        }
+        announceResults(count);
     });
 }
 
-if (languageContainer) {
+/**
+ * Richtet den Sprachumschalter ein: Ein Klick auf DE oder EN
+ * wendet die Sprache an und merkt sie sich.
+ *
+ * @returns {void}
+ */
+function setupLanguageSwitcher() {
+    if (!languageContainer) {
+        return;
+    }
+
     languageContainer.addEventListener('click', (event) => {
         const button = event.target.closest('[data-lang]');
 
@@ -157,7 +187,18 @@ if (languageContainer) {
     });
 }
 
-if (themeButton) {
+/**
+ * Richtet den Theme-Button ein: Ein Klick wechselt zwischen hell und dunkel
+ * und merkt sich die Wahl. Ohne eigene Wahl folgt der Button-Zustand
+ * der Systemeinstellung.
+ *
+ * @returns {void}
+ */
+function setupThemeToggle() {
+    if (!themeButton) {
+        return;
+    }
+
     updateThemeButton(themeButton, theme);
 
     themeButton.addEventListener('click', () => {
@@ -167,18 +208,21 @@ if (themeButton) {
         updateThemeButton(themeButton, theme);
         store(storage, THEME_KEY, theme);
     });
+
+    // Kein applyTheme nötig: Ohne eigene Wahl erledigt das CSS den Wechsel selbst.
+    darkQuery.addEventListener('change', (event) => {
+        if (themeChosen) {
+            return;
+        }
+
+        theme = event.matches ? 'dark' : 'light';
+        updateThemeButton(themeButton, theme);
+    });
 }
 
-darkQuery.addEventListener('change', (event) => {
-    if (themeChosen) {
-        return;
-    }
+/* ---------- Start ---------- */
 
-    theme = event.matches ? 'dark' : 'light';
-
-    if (themeButton) {
-        updateThemeButton(themeButton, theme);
-    }
-});
-
+setupFilter();
+setupLanguageSwitcher();
+setupThemeToggle();
 applyLanguage(language);
