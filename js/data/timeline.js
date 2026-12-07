@@ -45,6 +45,20 @@ export const timeline = [
         }
     },
     {
+        id: 'passerelle',
+        title: {
+            de: 'Passerelle',
+            en: 'Passerelle (bridging programme)'
+        },
+        place: 'NAME DER SCHULE',
+        startYear: 2023,
+        endYear: 2024,
+        description: {
+            de: 'Vorbereitung auf das Hochschulstudium nach der Berufsausbildung.',
+            en: 'Preparation for higher education after vocational training.'
+        }
+    },
+    {
         id: 'studium',
         title: {
             de: 'Studium Informatik (iCompetence)',
