@@ -14,6 +14,7 @@ import {test, assertDeepEquals} from './runner.js';
 import {translations} from '../js/data/translations.js';
 import {projects} from '../js/data/projects.js';
 import {timeline} from '../js/data/timeline.js';
+import {skillGroups} from '../js/data/skills.js';
 import {SUPPORTED_LANGUAGES} from '../js/i18n.js';
 
 /* ---------- Hilfsfunktionen ---------- */
@@ -181,6 +182,20 @@ test('Daten: Werdegang-Jahre sind ganze Zahlen, Ende nicht vor Beginn', () => {
             return !Number.isInteger(entry.endYear) || entry.endYear < entry.startYear;
         })
         .map((entry) => entry.id);
+
+    assertDeepEquals(invalid, []);
+});
+
+/* ---------- Skills ---------- */
+
+test('Daten: Jede Skill-Gruppen-id kommt nur einmal vor', () => {
+    assertDeepEquals(findDuplicates(skillGroups.map((group) => group.id)), []);
+});
+
+test('Daten: Jede Skill-Gruppe hat einen vollständigen Titel und mindestens einen Skill', () => {
+    const invalid = skillGroups
+        .filter((group) => !isCompleteLocalizedText(group.title) || group.skills.length === 0)
+        .map((group) => group.id);
 
     assertDeepEquals(invalid, []);
 });
