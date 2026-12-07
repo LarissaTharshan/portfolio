@@ -29,18 +29,20 @@ portfolio/
 ├── js/projects.js            Projektkarten: Rendering und Sortierung
 ├── js/timeline.js            Werdegang: Rendering, Sortierung, Zeitraum-Format
 ├── js/filter.js              Technologie-Filter: Tags, Filtern, Buttons, Ansage
+├── js/skills.js              Skill-Gruppen: Rendering
 ├── js/i18n.js                Übersetzung, Einzahl/Mehrzahl, Spracherkennung, localize (ohne DOM)
 ├── js/i18n-dom.js            Übersetzungen ins HTML schreiben, Sprach-Buttons aktualisieren
 ├── js/theme.js               Theme bestimmen, umschalten und anwenden
 ├── js/storage.js             Sicheres Lesen und Speichern in localStorage
 ├── js/data/projects.js       Projektdaten (Deutsch und Englisch)
 ├── js/data/timeline.js       Werdegang-Daten (Deutsch und Englisch)
+├── js/data/skills.js         Skill-Gruppen
 ├── js/data/translations.js   Wörterbuch (Deutsch und Englisch)
 ├── tests/test.html           Testseite im Browser
 ├── tests/test.css            Styles der Testseite
 ├── tests/index.js            Lädt alle Tests und startet den Runner
 ├── tests/runner.js           Eigener Test-Runner
-├── tests/data.test.js        Prüft die echten Daten (Wörterbuch, ids, Jahre)
+├── tests/data.test.js        Prüft die echten Daten (Wörterbuch, ids, Jahre, Skills)
 ├── tests/*.test.js           Weitere Tests
 └── assets/favicon.svg        Icon im Browser-Tab
 ```
