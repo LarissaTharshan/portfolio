@@ -7,6 +7,10 @@
     <meta name="description"
           content="Portfolio von Larissa Tharshan, Informatikstudentin (iCompetence) an der FHNW mit Fokus auf DevOps und Platform Engineering.">
     <script>
+        // Bewusst ein normales Script im <head> und kein Modul:
+        // Module laufen erst, nachdem die Seite gezeichnet wurde. Dieses Script
+        // setzt ein gespeichertes Theme vorher, damit die Seite nicht kurz hell aufblitzt.
+        // Der Schlüssel muss mit THEME_KEY in js/storage.js übereinstimmen.
         try {
             const savedTheme = localStorage.getItem('portfolio.theme');
 
@@ -14,7 +18,8 @@
                 document.documentElement.dataset.theme = savedTheme;
             }
         } catch {
-
+            // Speicher blockiert (z. B. Cookies gesperrt): Fehler bewusst ignorieren,
+            // die Seite folgt dann einfach der Systemeinstellung.
         }
     </script>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
