@@ -1,5 +1,6 @@
 import {projects} from './data/projects.js';
 import {timeline} from './data/timeline.js';
+import {skillGroups} from './data/skills.js';
 import {translations} from './data/translations.js';
 import {createTranslator, detectLanguage, SUPPORTED_LANGUAGES} from './i18n.js';
 import {applyStaticTranslations, updateLanguageButtons} from './i18n-dom.js';
@@ -7,6 +8,7 @@ import {getStorage, LANGUAGE_KEY, readStored, store, THEME_KEY} from './storage.
 import {applyTheme, resolveTheme, THEMES, toggleTheme, updateThemeButton} from './theme.js';
 import {renderProjects, sortProjectsByYear} from './projects.js';
 import {renderTimeline, sortTimeline} from './timeline.js';
+import {renderSkills} from './skills.js';
 import {
     filterProjectsByTag,
     formatResultCount,
@@ -69,6 +71,7 @@ const projectContainer = document.getElementById('project-list');
 const filterContainer = document.getElementById('project-filter');
 const statusElement = document.getElementById('project-status');
 const timelineContainer = document.getElementById('timeline-list');
+const skillContainer = document.getElementById('skill-list');
 const languageContainer = document.getElementById('language-switcher');
 const themeButton = document.getElementById('theme-toggle');
 
@@ -135,6 +138,10 @@ function applyLanguage(newLanguage) {
 
     if (timelineContainer) {
         renderTimeline(timelineContainer, sortTimeline(timeline), t, language);
+    }
+
+    if (skillContainer) {
+        renderSkills(skillContainer, skillGroups, language);
     }
 
     if (languageContainer) {
