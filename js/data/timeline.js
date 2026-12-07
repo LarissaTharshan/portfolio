@@ -50,7 +50,7 @@ export const timeline = [
             de: 'Passerelle',
             en: 'Passerelle (bridging programme)'
         },
-        place: 'NAME DER SCHULE',
+        place: 'WKS Bern',
         startYear: 2023,
         endYear: 2024,
         description: {
