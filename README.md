@@ -134,8 +134,10 @@ Der Browser wählt den Wert anhand von `color-scheme`:
 einmal in `@media (prefers-color-scheme: dark)` und einmal für `data-theme="dark"`. Ich habe beide Varianten
 in einem eigenen Branch verglichen. `light-dark()` gewinnt, weil jede Farbe nur noch an einer Stelle steht
 und hell und dunkel direkt nebeneinander sichtbar sind. Nachteil: Die Funktion braucht Chrome/Edge 123,
-Firefox 120 oder Safari 17.5 (alle seit Mitte 2024). In älteren Browsern fehlen die Farben. Für eine
-Portfolio-Seite im Jahr 2026 halte ich das für vertretbar.
+Firefox 120 oder Safari 17.5 (alle seit Mitte 2024). In älteren Browsern ist `light-dark()` unbekannt,
+die Farb-Eigenschaften werden ungültig und der Browser verwendet seine Standardfarben: schwarzer Text auf
+weissem Grund mit blauen Links. Die Seite bleibt also lesbar und bedienbar, nur ohne eigenes Farbschema.
+Für eine Portfolio-Seite im Jahr 2026 halte ich das für vertretbar.
 
 Ist `localStorage` blockiert, funktionieren Sprache und Theme trotzdem, die Wahl wird nur nicht gemerkt.
 
@@ -144,7 +146,7 @@ Ist `localStorage` blockiert, funktionieren Sprache und Theme trotzdem, die Wahl
 - Skip-Link "Zum Inhalt springen" als erstes Element, sichtbar bei Tastaturfokus
 - Alle Bedienelemente sind echte Buttons oder Links, mit sichtbarem Fokus in beiden Farbschemata
 - Umschalter (Filter, Sprache, Theme) zeigen ihren Zustand mit `aria-pressed`
-- Der aktive Zustand ist nicht nur an der Farbe erkennbar (gefüllt, fett, ✓)
+- Der aktive Zustand ist nicht nur an der Farbe erkennbar (gefüllt und fett, bei Filter und Sprache zusätzlich ✓)
 - Änderungen der Projektliste werden über eine `aria-live`-Region angesagt
 - `<html lang>` wechselt mit der Sprache
 - Alle Textfarben erreichen in beiden Farbschemata mindestens 4.5:1 Kontrast
